@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Caro game</h2>
+    <p id="caroGame"></p>
+    <script>
+        let caroGame=document.getElementById("caroGame");
+        let board = [];
+        let data="";
+        for(let i=0;i<5;i++){
+            board[i]= new Array(5).fill(0);
+        }
+        for(let i=0;i<5;i++){
+            data += "<br>";
+            for(let j=0;j<5;j++){
+                data += board[i][j]+"  ";
+            }
+        }
+        data+="<br><br><input type='button' value='Change Value' onclick='changevalue()'>";
+        caroGame.innerHTML = data;
+        function changevalue(){
+            let positionX=prompt("Enter X position (0-4):");
+            let positionY=prompt("Enter Y position (0-4):");
+            data="";
+            board[positionX][positionY] = "x";
+            for(let i=0;i<5;i++){
+                data += "<br>";
+                for(let j=0;j<5;j++){
+                    data += board[i][j]+"  ";
+                }
+            }
+            data+="<br><br><input type='button' value='Change Value' onclick='changevalue()'>";
+            caroGame.innerHTML = data;
+        }
+    </script>
+</body>
+</html>
